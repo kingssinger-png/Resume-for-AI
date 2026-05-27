@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allen Xu | AI供应链战略专家</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #050508;
+            --bg-surface: #0a0a0f;
+            --bg-card: #0f1117;
+            --bg-elevated: #161922;
+            --border-subtle: #1e2130;
+            --border-active: #2a2d3e;
+            --text-primary: #e8e8ec;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent-cyan: #00d4ff;
+            --accent-purple: #a855f7;
+            --accent-blue: #3b82f6;
+            --accent-emerald: #10b981;
+            --accent-orange: #f59e0b;
+            --gradient-ai: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #3b82f6 100%);
+            --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.15);
+            --glow-purple: 0 0 20px rgba(168, 85, 247, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 动态背景网格 */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);
+        }
+
+        /* 浮动粒子 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .particle:nth-child(2n) { background: var(--accent-purple); animation-duration: 20s; }
+        .particle:nth-child(3n) { background: var(--accent-blue); animation-duration: 25s; }
+        .particle:nth-child(4n) { width: 3px; height: 3px; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            50% { transform: translateY(-100vh) translateX(50px); opacity: 0.6; }
+            90% { opacity: 0.3; }
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 5, 8, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            z-index: 1000;
+            padding: 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            letter-spacing: -0.5px;
+        }
+
+        .logo::before {
+            content: '<';
+            color: var(--text-muted);
+        }
+
+        .logo::after {
+            content: '/>';
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-ai);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 64px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .hero-badge .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-content .highlight {
+            background: var(--gradient-ai);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-role {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-summary {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        .hero-summary strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            right: -1.25rem;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background: var(--border-subtle);
+        }
+
+        .stat-item:last-child::after { display: none; }
+
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 0.25rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient-ai);
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-active);
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        /* 右侧信息卡 */
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-ai);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: var(--gradient-ai);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-title h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .card-title p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
+        .contact-item i {
+            width: 20px;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(0, 212, 255, 0.08);
+            color: var(--accent-cyan);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        /* 通用区块 */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-tag::before {
+            content: '//';
+            color: var(--text-muted);
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            font-size: 0.95rem;
+        }
+
+        /* 核心能力 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-ai);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--border-active);
+            transform: translateY(-4px);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(0, 212, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+        }
+
+        .skill-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+
+        /* 时间线 */
+        .timeline-container {
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .timeline-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            z-index: 2;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+        }
+
+        .timeline-dot i {
+            color: var(--accent-cyan);
+            font-size: 1rem;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--border-active);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-company {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .timeline-company .sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-left: 0.5rem;
+        }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .timeline-role {
+            color: var(--accent-purple);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .timeline-details {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-details li {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1.25rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .timeline-details li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+        }
+
+        .ai-relevance {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(168, 85, 247, 0.08));
+            border-left: 2px solid var(--accent-cyan);
+            padding: 0.75rem 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            line-height: 1.5;
+        }
+
+        .ai-relevance strong {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .ai-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        /* 教育 */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.75rem;
+            display: flex;
+            gap: 1.25rem;
+            align-items: start;
+            transition: all 0.3s;
+        }
+
+        .edu-card:hover {
+            border-color: var(--border-active);
+            transform: translateY(-2px);
+        }
+
+        .edu-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(168, 85, 247, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--accent-purple);
+            border: 1px solid rgba(168, 85, 247, 0.15);
+            flex-shrink: 0;
+        }
+
+        .edu-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .edu-info .degree {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .edu-info .meta {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .edu-info .highlight {
+            color: var(--accent-emerald);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--bg-surface);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-text .mono {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .stat-item::after { display: none; }
+
+            .nav-links { display: none; }
+
+            .timeline-line { left: 20px; }
+            .timeline-item { gap: 1rem; }
+            .timeline-dot { width: 40px; height: 40px; }
+
+            .section { padding: 4rem 0; }
+            .section-title { font-size: 1.75rem; }
+        }
+
+        /* 滚动动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 打印 */
+        @media print {
+            .bg-grid, .particles, nav, .hero-cta, footer {
+                display: none;
+            }
+            body { background: white; color: black; }
+            .hero { min-height: auto; padding-top: 2rem; }
+            .timeline-line { background: #333; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景效果 -->
+    <div class="bg-grid"></div>
+    <div class="particles">
+        <div class="particle" style="left:10%; top:90%; animation-delay:0s;"></div>
+        <div class="particle" style="left:20%; top:80%; animation-delay:2s;"></div>
+        <div class="particle" style="left:30%; top:95%; animation-delay:4s;"></div>
+        <div class="particle" style="left:40%; top:85%; animation-delay:1s;"></div>
+        <div class="particle" style="left:50%; top:90%; animation-delay:3s;"></div>
+        <div class="particle" style="left:60%; top:80%; animation-delay:5s;"></div>
+        <div class="particle" style="left:70%; top:95%; animation-delay:2.5s;"></div>
+        <div class="particle" style="left:80%; top:85%; animation-delay:1.5s;"></div>
+        <div class="particle" style="left:90%; top:90%; animation-delay:4.5s;"></div>
+        <div class="particle" style="left:15%; top:75%; animation-delay:6s;"></div>
+        <div class="particle" style="left:45%; top:70%; animation-delay:7s;"></div>
+        <div class="particle" style="left:75%; top:75%; animation-delay:8s;"></div>
+    </div>
+
+    <!-- 导航 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">AX</div>
+            <ul class="nav-links">
+                <li><a href="#about">关于</a></li>
+                <li><a href="#skills">核心能力</a></li>
+                <li><a href="#experience">经历</a></li>
+                <li><a href="#education">教育</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="about">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse"></span>
+                        <span>AVAILABLE FOR AI INDUSTRY</span>
+                    </div>
+                    <h1>Allen <span class="highlight">Xu</span></h1>
+                    <p class="hero-role">AI供应链战略专家 · 12年端到端规划经验</p>
+                    <p class="hero-summary">
+                        从<strong>半导体设备</strong>到<strong>消费电子</strong>再到<strong>全渠道零售</strong>，积累了丰富的复杂BOM管理、受限组件分配和S&OP经验。在Applied Materials管理三星/台积电等晶圆厂客户需求，在Apple主导Apple Watch SiP物料分配与CTB流程。现寻求将核心能力迁移至<strong>AI基础设施/数据中心硬件</strong>领域，管理GPU/CPU等高价值组件的规划、分配与供应链协调。
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">12+</div>
+                            <div class="stat-label">年供应链经验</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">+30%</div>
+                            <div class="stat-label">预测准确率提升</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">$1M+</div>
+                            <div class="stat-label">库存成本节省</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">97%</div>
+                            <div class="stat-label">VMI准时交付率</div>
+                        </div>
+                    </div>
+                    <div class="hero-cta">
+                        <a href="#experience" class="btn btn-primary">
+                            <i class="fas fa-microchip"></i> 查看完整经历
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <i class="fas fa-paper-plane"></i> 联系我
+                        </a>
+                    </div>
+                </div>
+                <div class="info-card" id="contact">
+                    <div class="card-header">
+                        <div class="avatar">AX</div>
+                        <div class="card-title">
+                            <h3>Allen Xu</h3>
+                            <p>Supply Chain Strategist</p>
+                        </div>
+                    </div>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Shanghai, China</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>157-2135-2070</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>xushijie115@hotmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn Profile</span>
+                        </div>
+                    </div>
+                    <div class="tag-cloud">
+                        <span class="tag">S&OP</span>
+                        <span class="tag">GPU_ALLOC</span>
+                        <span class="tag">CTB</span>
+                        <span class="tag">BOM_MGMT</span>
+                        <span class="tag">VMI</span>
+                        <span class="tag">SAP</span>
+                        <span class="tag">PMP</span>
+                        <span class="tag">OEM/ODM</span>
+                        <span class="tag">SCENARIO_SIM</span>
+                        <span class="tag">NPI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心能力 -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">CORE_COMPETENCIES</div>
+                <h2 class="section-title">AI基础设施供应链核心能力</h2>
+                <p class="section-desc">将半导体与消费电子领域的组件分配、BOM管理和S&OP经验，迁移至AI服务器/数据中心硬件场景</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>受限组件智能分配</h3>
+                    <p>GPU、CPU、HBM内存、NVMe存储等稀缺AI组件的跨客户/跨项目分配策略，基于优先级、交付窗口和战略价值的动态优化</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>CTB齐套管理</h3>
+                    <p>Clear-to-Build流程管理，识别长交期/瓶颈物料约束，协调多工厂BOM齐套，确保AI服务器集群按时交付</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="fas fa-server"></i></div>
+                    <h3>OEM/ODM产能协调</h3>
+                    <p>管理多家合同制造商（如Luxshare、Foxconn、Quanta）的产能分配，平衡NPI试产与量产爬坡需求</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="fas fa-brain"></i></div>
+                    <h3>场景模拟与预测</h3>
+                    <p>基于GPU供应波动、客户订单变更和产能约束的多场景模拟（What-if），支持AI服务器快速配置变更决策</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="fas fa-database"></i></div>
+                    <h3>高价值库存优化</h3>
+                    <p>针对单颗GPU价值数千美元的AI服务器组件，设计安全库存策略与VMI模式，平衡资金占用与供应风险</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>可配置产品S&OP</h3>
+                    <p>支持GPU型号、内存容量、网络接口等高度定制化选项的服务器/机架级S&OP，实现销售与运营的精准对齐</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>晶圆厂到数据中心</h3>
+                    <p>理解TSMC/Samsung等晶圆厂的产能节奏，将半导体供应链波动转化为AI服务器交付的可执行计划</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="fas fa-users-cog"></i></div>
+                    <h3>跨职能协同</h3>
+                    <p>协调芯片设计团队、采购、代工厂和云客户（如AWS、Azure、字节），推动端到端AI硬件供应链协同</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作经历 -->
+    <section class="section" id="experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">PROFESSIONAL_EXPERIENCE</div>
+                <h2 class="section-title">职业经历</h2>
+                <p class="section-desc">从半导体设备到消费电子，再到全渠道零售的供应链历练，为AI基础设施硬件管理奠定坚实基础</p>
+            </div>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+
+                <!-- Gentle Monster -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"><i class="fas fa-truck"></i></div>
+                    <div class="timeline-content">
+                        <div class="ai-tag"><i class="fas fa-robot"></i> AI_RELEVANT</div>
+                        <div class="timeline-header">
+                            <div class="timeline-company">Gentle Monster <span class="sub">韩国时尚零售</span></div>
+                            <div class="timeline-date">2026 - Present</div>
+                        </div>
+                        <div class="timeline-role">中国区供应链负责人</div>
+                        <ul class="timeline-details">
+                            <li>领导中国市场全渠道端到端供应链（物流70%、计划15%、采购15%），管理复杂的多仓库网络与跨境履约</li>
+                            <li>主导3PL招标与海关IT系统集成，实现新品（迪士尼联名款）上市72小时内全渠道铺货</li>
+                            <li>建立实时库存可视化系统，支持SKU级别的全链路追踪与快速调拨决策</li>
+                        </ul>
+                        <div class="ai-relevance">
+                            <strong>AI迁移价值：</strong>大规模多渠道库存协调与实时可视化能力，直接适用于AI服务器在多个数据中心/区域的部署调度与库存透明化管理
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Holland & Barrett -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"><i class="fas fa-chart-pie"></i></div>
+                    <div class="timeline-content">
+                        <div class="ai-tag"><i class="fas fa-robot"></i> AI_RELEVANT</div>
+                        <div class="timeline-header">
+                            <div class="timeline-company">Holland & Barrett <span class="sub">英国健康产品</span></div>
+                            <div class="timeline-date">2025 - 2026</div>
+                        </div>
+                        <div class="timeline-role">高级供应链经理</div>
+                        <ul class="timeline-details">
+                            <li><strong>从零搭建全渠道S&OP体系</strong>，主持月度S&OP会议，向总经理汇报，打通销售预测、库存计划与采购执行</li>
+                            <li>主导供应不确定性下的<strong>场景模拟与What-if分析</strong>，支持业务在供应商断供、需求激增等突发情况下的快速决策</li>
+                            <li>管理3PL迁移项目，通过路由优化与仓网重构，B2C配送成本降低10%</li>
+                        </ul>
+                        <div class="ai-relevance">
+                            <strong>AI迁移价值：</strong>S&OP体系搭建与场景模拟能力是AI服务器供应链的核心——GPU供应波动剧烈，需快速模拟不同供应情景下的产能分配与客户交付方案
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danone -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"><i class="fas fa-chart-line"></i></div>
+                    <div class="timeline-content">
+                        <div class="ai-tag"><i class="fas fa-robot"></i> AI_RELEVANT</div>
+                        <div class="timeline-header">
+                            <div class="timeline-company">Danone <span class="sub">达能</span></div>
+                            <div class="timeline-date">2022 - 2025</div>
+                        </div>
+                        <div class="timeline-role">需求计划经理</div>
+                        <ul class="timeline-details">
+                            <li>管理<strong>60亿人民币跨境业务</strong>的全渠道需求计划，覆盖电商、商超、母婴等多元渠道</li>
+                            <li>主导销售、营销与运营的S&OP流程，建立安全库存规则与月度审核机制</li>
+                            <li><strong>预测准确率提升30%</strong>，呆滞库存减少100万美元，通过ABC分类与动态安全库存策略实现</li>
+                        </ul>
+                        <div class="ai-relevance">
+                            <strong>AI迁移价值：</strong>高价值、短保质期产品的预测与库存优化经验，可直接迁移至高周转AI服务器组件（GPU/CPU）的库存策略设计
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colgate -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"><i class="fas fa-cog"></i></div>
+                    <div class="timeline-content">
+                        <div class="ai-tag"><i class="fas fa-robot"></i> AI_RELEVANT</div>
+                        <div class="timeline-header">
+                            <div class="timeline-company">Colgate-Palmolive <span class="sub">高露洁棕榄</span></div>
+                            <div class="timeline-date">2021 - 2022</div>
+                        </div>
+                        <div class="timeline-role">供应链经理</div>
+                        <ul class="timeline-details">
+                            <li><strong>0→1搭建需求计划体系</strong>，完成SAP主数据配置与仓库系统对接，实现从手工Excel到系统化运营的转型</li>
+                            <li>构建全产品线SKU级销售预测模型，基于保质期特性重新设计库存策略，呆滞库存减少100万美元</li>
+                        </ul>
+                        <div class="ai-relevance">
+                            <strong>AI迁移价值：</strong>从零搭建规划体系的能力，对快速成长的AI服务器部门或新产品线（如新GPU架构服务器）的供应链体系搭建极具价值
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applied Materials -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"><i class="fas fa-industry"></i></div>
+                    <div class="timeline-content">
+                        <div class="ai-tag"><i class="fas fa-star"></i> DIRECTLY_TRANSFERABLE</div>
+                        <div class="timeline-header">
+                            <div class="timeline-company">Applied Materials <span class="sub">财富500强 · 半导体设备</span></div>
+                            <div class="timeline-date">2017 - 2021</div>
+                        </div>
+                        <div class="timeline-role">需求计划专家</div>
+                        <ul class="timeline-details">
+                            <li>管理<strong>三星、台积电</strong>等全球顶级晶圆厂客户的半导体设备需求/供应，深度理解晶圆厂产能规划节奏与设备交付窗口</li>
+                            <li>重新设计<strong>受限组件分配规则</strong>，中国OTD从70%提升至90%+，直接处理稀缺物料在多客户间的优先级博弈</li>
+                            <li>构建预测模型将工程需求转化为<strong>8个DC、5万+组件类型</strong>的优化库存水平，支持高混合低批量场景</li>
+                            <li>开发决策树标准化供应不确定性下的问题解决流程</li>
+                            <li><strong>VMI系统项目经理</strong>：实现97-99%准时交付率与100%客户满意度</li>
+                        </ul>
+                        <div class="ai-relevance">
+                            <strong>AI直接迁移：</strong>半导体组件规划、高混合低批量库存优化、供应商管理库存——正是AI服务器制造商应对GPU/CPU短缺的核心技能。对TSMC等晶圆厂产能节奏的理解可直接转化为AI芯片供应预测能力
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apple -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"><i class="fab fa-apple"></i></div>
+                    <div class="timeline-content">
+                        <div class="ai-tag"><i class="fas fa-star"></i> DIRECTLY_TRANSFERABLE</div>
+                        <div class="timeline-header">
+                            <div class="timeline-company">Apple <span class="sub">苹果</span></div>
+                            <div class="timeline-date">2015 - 2017</div>
+                        </div>
+                        <div class="timeline-role">NPI项目经理 · 物料计划</div>
+                        <ul class="timeline-details">
+                            <li><strong>Apple Watch SiP（系统级封装）物料供应计划</strong>，准时交付率从85%提升至95%，管理数百颗微型封装组件</li>
+                            <li>管理<strong>3家OEM工厂</strong>（立讯精密、环旭电子、歌尔股份）的受限组件分配，平衡NPI试产与量产爬坡需求</li>
+                            <li>为<strong>500+耗材</strong>制定差异化补货计划，按关键性、交期、成本分类采用不同库存策略</li>
+                            <li><strong>主持CTB（Clear-to-Build）评审会议</strong>，与全球供应经理识别组件约束并确保供应计划完整性</li>
+                            <li>维护BOM与物料主数据，支持工程变更与生产衔接</li>
+                        </ul>
+                        <div class="ai-relevance">
+                            <strong>AI直接迁移：</strong>OEM分配、受限组件管理、CTB流程——正是AI服务器制造商在多个合同组装商间分配稀缺GPU、确保BOM齐套的核心能力。Apple的精密物料管理方法论可直接应用于高价值AI组件
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applied Materials Early -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"><i class="fas fa-seedling"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-company">Applied Materials <span class="sub">应用材料</span></div>
+                            <div class="timeline-date">2013 - 2015</div>
+                        </div>
+                        <div class="timeline-role">计划助理</div>
+                        <ul class="timeline-details">
+                            <li>维护12个月ERP需求预测，根据业务变化动态更新</li>
+                            <li>分析库存数据识别风险，通过分配机制处理客户紧急订单</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育 -->
+    <section class="section" id="education">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">EDUCATION & CERTIFICATIONS</div>
+                <h2 class="section-title">教育背景与认证</h2>
+            </div>
+            <div class="edu-grid">
+                <div class="edu-card reveal">
+                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="edu-info">
+                        <h3>复旦大学</h3>
+                        <p class="degree">工商管理硕士 (MBA)</p>
+                        <p class="meta">2024年毕业</p>
+                    </div>
+                </div>
+                <div class="edu-card reveal">
+                    <div class="edu-icon"><i class="fas fa-university"></i></div>
+                    <div class="edu-info">
+                        <h3>宾夕法尼亚州立大学</h3>
+                        <p class="degree">Smeal商学院 · 供应链管理学士</p>
+                        <p class="degree" style="font-size:0.8rem; margin-top:0.2rem;">辅修：管理信息系统</p>
+                        <p class="meta">2009 - 2013</p>
+                        <p class="highlight">GPA 3.6 | Dean's List 2009-2011</p>
+                    </div>
+                </div>
+                <div class="edu-card reveal">
+                    <div class="edu-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="edu-info">
+                        <h3>PMP 认证</h3>
+                        <p class="degree">项目管理专业人士</p>
+                        <p class="meta">满分通过</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:xushijie115@hotmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="tel:15721352070"><i class="fas fa-phone"></i></a>
+            </div>
+            <div class="footer-text">
+                <p>Allen Xu · <span class="mono">AI_SUPPLY_CHAIN_STRATEGIST</span></p>
+                <p style="margin-top:0.5rem; font-size:0.75rem;">Seeking to drive AI infrastructure supply chain excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 滚动动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // 导航栏阴影
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.pageYOffset > 50) {
+                nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
